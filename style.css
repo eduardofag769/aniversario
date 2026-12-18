@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #fff0f5;
+  --panel: #ffffff;
+  --pink: #d9789e;
+  --pink-light: #c45b83;
+  --text: #704457;
+  --muted: #956b7d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: radial-gradient(ellipse at top,
+      #ffe0eb 0%,
+      var(--bg) 62%);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.sparkles {
+  text-align: center;
+  padding: 22px 12px 0;
+  color: var(--pink);
+  letter-spacing: 8px;
+  opacity: .9;
+}
+
+main {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+.hero {
+  min-height: 83vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 55px 0 75px;
+}
+
+.eyebrow {
+  color: #c45b83;
+  font-size: .72rem;
+  letter-spacing: .22em;
+  font-weight: 700;
+}
+
+.heart {
+  color: #e58baa;
+  font-size: 3.2rem;
+  margin: 18px 0 8px;
+  animation: pulse 1.8s infinite;
+}
+
+h1,
+h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(3rem, 9vw, 5.7rem);
+  line-height: 1.05;
+  margin: 0;
+  color: #704457;
+}
+
+h1 span,
+h2 span {
+  color: #d9789e;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 1.08rem;
+  margin: 22px 0 30px;
+}
+
+.main-button,
+.surprise-button {
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(110deg,
+      #f2a9c3,
+      #df7fa4);
+  color: #ffffff;
+  font: 700 .95rem 'DM Sans', sans-serif;
+  text-decoration: none;
+  padding: 14px 23px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px #d9789e35;
+  transition: transform .2s, filter .2s;
+}
+
+.main-button:hover,
+.surprise-button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.04);
+}
+
+.main-button span {
+  margin-left: 8px;
+}
+
+.message {
+  background: rgba(255, 255, 255, .88);
+  border: 1px solid #f4c7d8;
+  border-radius: 28px;
+  padding: clamp(24px, 6vw, 54px);
+  text-align: center;
+  box-shadow: 0 22px 70px #a95e7a18;
+  scroll-margin-top: 25px;
+}
+
+h2 {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  margin: 12px 0 28px;
+  color: #704457;
+}
+
+.photo-frame {
+  width: min(310px, 100%);
+  aspect-ratio: 4 / 4.5;
+  margin: 0 auto 28px;
+  padding: 9px;
+  border-radius: 22px;
+  background: linear-gradient(135deg,
+      #f6bfd3,
+      #d9789e);
+  box-shadow: 0 12px 30px #a95e7a25;
+  overflow: hidden;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.photo-placeholder {
+  display: none;
+  height: 100%;
+  place-content: center;
+  gap: 8px;
+  padding: 15px;
+  border-radius: 15px;
+  color: #a34f73;
+  background: linear-gradient(145deg,
+      #fff5f8,
+      #f9dce7);
+}
+
+.photo-placeholder span {
+  font-size: 3rem;
+}
+
+.photo-placeholder p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.photo-placeholder small {
+  color: #956b7d;
+  line-height: 1.5;
+}
+
+.letter {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #795466;
+  font-size: 1.02rem;
+  line-height: 1.9;
+}
+
+.signature {
+  color: #c45b83;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  margin: 28px 0;
+}
+
+.surprise-button {
+  margin-top: 10px;
+}
+
+.hidden-note {
+  display: none;
+  max-width: 580px;
+  margin: 24px auto 0;
+  color: #a34f73;
+  line-height: 1.8;
+  padding: 18px;
+  background: #fff5f8;
+  border: 1px dashed #e8a2bd;
+  border-radius: 16px;
+  animation: appear .5s ease both;
+}
+
+.hidden-note.show {
+  display: block;
+}
+
+footer {
+  text-align: center;
+  color: #a77c8f;
+  font-size: .82rem;
+  padding: 30px 10px 38px;
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.13);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 520px) {
+  main {
+    padding: 0 15px;
+  }
+
+  .hero {
+    min-height: 78vh;
+  }
+
+  .subtitle {
+    font-size: .98rem;
+  }
+
+  .message {
+    border-radius: 22px;
+    padding: 26px 18px;
+  }
+
+  .letter {
+    font-size: .96rem;
+    line-height: 1.8;
+  }
+}
